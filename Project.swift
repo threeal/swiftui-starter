@@ -14,7 +14,7 @@ let project = Project(
       product: .app,
       bundleId: "com.example.counter",
       deploymentTargets: .macOS("27.0"),
-      buildableFolders: ["Counter/Sources"]
+      buildableFolders: ["Counter/Resources", "Counter/Sources"]
     ),
     .target(
       name: "CounterTests",
