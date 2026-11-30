@@ -14,7 +14,8 @@ let project = Project(
       product: .app,
       bundleId: "com.example.counter",
       deploymentTargets: .macOS("27.0"),
-      buildableFolders: ["Counter/Resources", "Counter/Sources"]
+      buildableFolders: ["Counter/Resources", "Counter/Sources"],
+      settings: .settings(base: ["ENABLE_APP_SANDBOX": "YES"])
     ),
     .target(
       name: "CounterTests",
