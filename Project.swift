@@ -2,6 +2,10 @@ import ProjectDescription
 
 let project = Project(
   name: "Counter",
+  options: .options(
+    disableBundleAccessors: true,
+    disableSynthesizedResourceAccessors: true
+  ),
   settings: .settings(base: [
     "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
     "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
