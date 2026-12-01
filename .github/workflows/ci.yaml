@@ -27,4 +27,9 @@ jobs:
         run: lefthook run pre-commit --all-files
 
       - name: Test
-        run: tuist test
+        run: tuist test --result-bundle-path test.xcresult -- -enableCodeCoverage YES
+
+      - name: Check coverage
+        run: |
+          xcrun xccov view --report --only-targets test.xcresult
+          xcrun xccov view --report --json test.xcresult | jq -e '.lineCoverage == 1'
