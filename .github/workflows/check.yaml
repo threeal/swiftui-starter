@@ -1,30 +1,40 @@
-name: CI
+name: Check
 on:
   workflow_dispatch:
   pull_request:
   push:
     branches: [main]
 jobs:
-  build:
-    name: Build
+  pre-commit:
+    name: Pre-commit
     runs-on: xcode-27
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+
+      - name: Install Tuist
+        run: brew install tuist
 
       - name: Install dprint
         uses: taiki-e/install-action@v2
         with:
           tool: dprint
 
-      - name: Install Tuist
-        run: brew install tuist
-
       - name: Setup Lefthook
         uses: threeal/setup-lefthook-action@v1.1.0
 
       - name: Check pre-commit hook
         run: lefthook run pre-commit --all-files
+
+  test:
+    name: Test
+    runs-on: xcode-27
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Tuist
+        run: brew install tuist
 
       - name: Test
         run: tuist test --result-bundle-path test.xcresult -- -enableCodeCoverage YES
