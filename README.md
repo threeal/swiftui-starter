@@ -19,7 +19,6 @@ lefthook install
 Replace or extend the template files to fit your project:
 
 - **`Counter/`** — Replace the placeholder counter app and its tests with your own code.
-- **`CLAUDE.md`** — Replace with guidance specific to your project.
 - **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
 - **`Project.swift`** — Rename the project and its targets to your own, and replace the `com.example.counter` bundle IDs before shipping.
 - **`README.md`** — Replace with a description of your project.
