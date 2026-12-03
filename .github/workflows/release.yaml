@@ -14,3 +14,36 @@ jobs:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" --draft --generate-notes
+
+  build:
+    name: Build
+    needs: draft
+    runs-on: xcode-27
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Tuist
+        run: brew install tuist
+
+      - name: Generate project
+        run: tuist generate --no-open
+
+      - name: Archive app
+        run: |
+          APP=$(xcodebuild -showBuildSettings -json -alltargets | jq -r 'map(select(.buildSettings.WRAPPER_EXTENSION == "app") | .target) | unique[]')
+          xcodebuild archive -scheme "$APP" -archivePath App.xcarchive
+
+      - name: Zip app
+        run: |
+          cd App.xcarchive/Products/Applications
+          for APP in *.app; do
+            ditto -c -k --keepParent "$APP" "$GITHUB_WORKSPACE/${APP%.app}-macos.zip"
+          done
+
+      - name: Upload app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" *.zip --clobber
