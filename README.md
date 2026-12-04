@@ -20,7 +20,7 @@ Replace or extend the template files to fit your project:
 
 - **`Counter/`** — Replace the placeholder counter app and its tests with your own code.
 - **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
-- **`Project.swift`** — Rename the project and its targets to your own, and replace the `com.example.counter` bundle IDs before shipping.
+- **`Project.swift`** — Rename the project and its targets to your own, and replace the `com.example.counter` bundle IDs and the app category before shipping.
 - **`README.md`** — Replace with a description of your project.
 
 If your project also targets iOS, add `.iPhone` and `.iPad` to each target's `destinations` in `Project.swift`, and give its `deploymentTargets` an iOS version too.
