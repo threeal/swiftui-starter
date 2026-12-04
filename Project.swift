@@ -18,6 +18,9 @@ let project = Project(
       product: .app,
       bundleId: "com.example.counter",
       deploymentTargets: .macOS("27.0"),
+      infoPlist: .extendingDefault(with: [
+        "LSApplicationCategoryType": "public.app-category.utilities"
+      ]),
       buildableFolders: ["Counter/Resources", "Counter/Sources"],
       settings: .settings(base: ["ENABLE_APP_SANDBOX": "YES"])
     ),
