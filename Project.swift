@@ -19,10 +19,15 @@ let project = Project(
       bundleId: "com.example.counter",
       deploymentTargets: .macOS("27.0"),
       infoPlist: .extendingDefault(with: [
-        "LSApplicationCategoryType": "public.app-category.utilities"
+        "CFBundleShortVersionString": "$(MARKETING_VERSION)",
+        "CFBundleVersion": "$(MARKETING_VERSION)",
+        "LSApplicationCategoryType": "public.app-category.utilities",
       ]),
       buildableFolders: ["Counter/Resources", "Counter/Sources"],
-      settings: .settings(base: ["ENABLE_APP_SANDBOX": "YES"])
+      settings: .settings(base: [
+        "ENABLE_APP_SANDBOX": "YES",
+        "MARKETING_VERSION": "0.0.0",
+      ])
     ),
     .target(
       name: "CounterTests",

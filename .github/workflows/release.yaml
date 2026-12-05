@@ -5,13 +5,27 @@ on:
 jobs:
   draft:
     name: Draft
-    runs-on: ubuntu-26.04
+    runs-on: xcode-27
     permissions:
       contents: write
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Tuist
+        run: brew install tuist
+
+      - name: Generate project
+        run: tuist generate --no-open
+
+      - name: Check version
+        run: |
+          VERSION=$(xcodebuild -showBuildSettings -json -alltargets | jq -r 'map(select(.buildSettings.WRAPPER_EXTENSION == "app") | .buildSettings.MARKETING_VERSION) | unique[]')
+          echo "$VERSION"
+          test "${GITHUB_REF_NAME#v}" = "$VERSION"
+
       - name: Create draft release
         env:
-          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" --draft --generate-notes
 
