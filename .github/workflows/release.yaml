@@ -15,6 +15,9 @@ jobs:
       - name: Install Tuist
         run: brew install tuist
 
+      - name: Install dependencies
+        run: tuist install
+
       - name: Generate project
         run: tuist generate --no-open
 
@@ -41,6 +44,9 @@ jobs:
 
       - name: Install Tuist
         run: brew install tuist
+
+      - name: Install dependencies
+        run: tuist install
 
       - name: Generate project
         run: tuist generate --no-open
