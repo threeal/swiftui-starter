@@ -26,7 +26,7 @@ let project = Project(
       buildableFolders: ["Counter/Resources", "Counter/Sources"],
       settings: .settings(base: [
         "ENABLE_APP_SANDBOX": "YES",
-        "MARKETING_VERSION": "0.0.0",
+        "MARKETING_VERSION": "1.0.0",
       ])
     ),
     .target(

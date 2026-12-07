@@ -22,7 +22,7 @@ A minimal template for building a macOS app with [SwiftUI](https://developer.app
 
 3. Make the template yours:
 
-   - **`Project.swift`** — Rename the project and its targets to your own, and replace the `com.example.counter` bundle IDs and the app category.
+   - **`Project.swift`** — Rename the project and its targets to your own, set the version your project starts from, and replace the `com.example.counter` bundle IDs and the app category.
    - **`Counter/`** — Replace the placeholder counter app and its tests with your own code.
    - **`README.md`** — Replace with a description of your project.
    - **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
