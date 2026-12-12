@@ -44,5 +44,12 @@ jobs:
 
       - name: Check coverage
         run: |
-          xcrun xccov view --report --only-targets test.xcresult
-          xcrun xccov view --report --json test.xcresult | jq -e '.lineCoverage == 1'
+          files=$(xcrun xccov view --report --json test.xcresult | jq --arg root "$PWD/" --argjson exclude '[]' '[
+            .targets[]
+            | select(.name | endswith(".xctest") | not)
+            | .files[]
+            | {name: (.path | ltrimstr($root)), percent: (.lineCoverage * 100)}
+            | select(.name | IN($exclude[]) | not)
+          ]')
+          jq -r '.[] | "\(.name): \(.percent)%"' <<< "$files"
+          jq -e 'length > 0 and all(.percent == 100)' <<< "$files" > /dev/null
